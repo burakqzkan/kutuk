@@ -9,6 +9,7 @@
 <meta property="og:description" content="1.000 kişi bu adaya düşecek, sadece 1'i kalacak. Adada mısın?">
 <meta property="og:image" content="og.jpg">
 <meta name="theme-color" content="#06223a">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +64,13 @@ button.ara:active{transform:translateY(4px);box-shadow:0 2px 0 #c49a12}
 .uyari{font-weight:700;font-size:13.5px;line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(227,23,43,.16);border:1px solid rgba(227,23,43,.4)}
 .uyari b{color:#ff8a95}
 .bilgi{font-weight:700;font-size:13.5px;line-height:1.45;opacity:.9}
+
+button.paylas{margin-top:14px;width:100%;height:54px;border:0;border-radius:16px;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af);color:#fff;font:900 16px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(221,42,123,.35)}
+.ortu{position:fixed;inset:0;background:rgba(3,10,18,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:9}
+.ortu.acik{display:flex}
+.ortu img{max-height:72vh;max-width:90vw;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ortu p{font-weight:800;font-size:15px;text-align:center;line-height:1.4}
+.ortu button{border:0;border-radius:14px;padding:12px 22px;font:900 15px Montserrat,sans-serif;background:#fff;color:#111;cursor:pointer}
 .hata{margin-top:10px;font-weight:700;font-size:13px;color:#ffb3ba;min-height:18px}
 </style>
 </head>
@@ -117,6 +125,7 @@ button.ara:active{transform:translateY(4px);box-shadow:0 2px 0 #c49a12}
   </form>
   <div class="hata" id="hata"></div>
   <div class="sonuc" id="sonuc"></div>
+  <div class="ortu" id="ortu"><img id="kartimg" alt="Story kartın"><p>📲 Görsele basılı tut → <b>Kaydet</b>, sonra story'ne ekle.<br>@vatandas.ol'u etiketlemeyi unutma!</p><button id="kapat">KAPAT</button></div>
   <div class="dip">Durumlar her gün videodan önce güncellenir.<br>Listeden çıkmak istersen <a href="https://instagram.com/vatandas.ol">@vatandas.ol</a>'a DM at.</div>
  </div>
 </section>
@@ -162,9 +171,60 @@ $('#f').addEventListener('submit', async e => {
   const s = $('#sonuc'); $('#hata').textContent = '';
   if (!/^[a-z0-9._]{1,30}$/.test(ad)) { s.classList.remove('acik'); $('#hata').textContent = 'Kullanıcı adını tam ve doğru yaz (harf, rakam, nokta, alt çizgi).'; return; }
   const h = await ozet(ad);
-  s.innerHTML = kart(ad, VERI.o[h]); s.classList.remove('acik'); void s.offsetWidth; s.classList.add('acik');
+  const r = VERI.o[h];
+  s.innerHTML = kart(ad, r) + (r ? '<button class="paylas" id="paylas">📸 STORY\'NE KOY</button>' : '');
+  s.classList.remove('acik'); void s.offsetWidth; s.classList.add('acik');
+  if (r) $('#paylas').onclick = () => storyKarti(ad, r);
   $('#ad').blur();
 });
+// ---------- Story kartı (1080×1920) ----------
+const AMBLEM_SVG = () => {
+  const sym = document.getElementById('amblem').innerHTML, defs = document.querySelector('svg defs').innerHTML.replace(/<symbol[\s\S]*<\/symbol>/, '');
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="600" height="600"><defs>${defs}</defs>${sym}</svg>`);
+};
+const resim = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function yazi(c, t, x, y, size, col, w = 900, mx = 940) {
+  c.font = `${w} ${size}px Montserrat, sans-serif`;
+  let fs = size; while (c.measureText(t).width > mx && fs > 30) { fs -= 2; c.font = `${w} ${fs}px Montserrat, sans-serif`; }
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  c.lineWidth = Math.max(8, fs * 0.12); c.strokeStyle = 'rgba(5,12,20,.9)'; c.strokeText(t, x, y);
+  c.fillStyle = col; c.fillText(t, x, y);
+}
+function hap(c, x, y, w, h, col) { c.fillStyle = col; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h / 2); c.fill(); }
+async function storyKarti(ad, r) {
+  await document.fonts.ready;
+  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const bg = await resim('bg.jpg'); const sc = Math.max(W / bg.width, H / bg.height);
+  c.drawImage(bg, (W - bg.width * sc) / 2, (H - bg.height * sc) / 2, bg.width * sc, bg.height * sc);
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(4,16,28,.55)'); g.addColorStop(.45, 'rgba(4,16,28,.35)'); g.addColorStop(1, 'rgba(4,16,28,.9)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const am = await resim(AMBLEM_SVG()); c.drawImage(am, W / 2 - 150, 250, 300, 300);
+  yazi(c, 'SON KALAN', W / 2, 620, 110, '#fff');
+  const son = VERI.gun;
+  let renk, baslik, alt, ek = [];
+  if (r.d === 'h') { renk = '#3BE37A'; baslik = 'HÂLÂ HAYATTAYIM'; alt = gunAd(son) + (son - r.g > 0 ? ' · ' + (son - r.g) + ' gündür dayanıyorum' : ' · adadaki ilk günüm');
+    if (r.k) ek.push('🛡️ KALKANIM VAR'); if (r.t === son) ek.push('👑 BUGÜN DOKUNULMAZIM'); }
+  else if (r.d === 'y') { renk = '#5EC8FF'; baslik = 'YARIN ADADAYIM'; alt = gunAd(son + 1) + '\'de adaya çıkıyorum 🛶'; }
+  else { renk = '#FF5262'; baslik = 'ELENDİM'; alt = gunAd(r.eg) + (FELAKET[r.eg] ? ' · ' + FELAKET[r.eg] : ''); if (r.eg - r.g > 0) ek.push((r.eg - r.g) + ' GÜN DAYANDIM'); }
+  c.fillStyle = 'rgba(8,22,36,.72)'; c.beginPath(); c.roundRect(90, 760, 900, ek.length ? 560 : 470, 48); c.fill();
+  c.strokeStyle = renk; c.lineWidth = 6; c.stroke();
+  yazi(c, '@' + ad, W / 2, 850, 64, '#fff', 800);
+  hap(c, W / 2, 985, 820, 150, renk); c.globalAlpha = 1;
+  c.font = '900 86px Montserrat, sans-serif'; let fs = 86; while (c.measureText(baslik).width > 760) { fs -= 2; c.font = `900 ${fs}px Montserrat, sans-serif`; }
+  c.fillStyle = '#071420'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(baslik, W / 2, 990);
+  yazi(c, alt, W / 2, 1125, 50, '#fff', 800, 840);
+  if (ek.length) yazi(c, ek.join('  ·  '), W / 2, 1222, 42, '#FFD23F', 900, 840);
+  yazi(c, r.d === 'e' ? 'Sen benden uzun dayanır mısın?' : 'Bakalım kaç gün dayanacağım…', W / 2, 1450, 52, '#fff', 800);
+  hap(c, W / 2, 1560, 900, 120, '#FFD23F');
+  c.font = '900 46px Montserrat, sans-serif'; c.fillStyle = '#111'; c.fillText('SEN DE KATIL → @vatandas.ol', W / 2, 1563);
+  yazi(c, 'Her gün 17.00 · Adını yaz, adaya çık', W / 2, 1670, 38, 'rgba(255,255,255,.9)', 600);
+  const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
+  const dosya = new File([blob], 'son-kalan-' + ad + '.png', { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [dosya] })) { await navigator.share({ files: [dosya], title: 'SON KALAN' }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  $('#kartimg').src = cv.toDataURL('image/png'); $('#ortu').classList.add('acik');
+}
+$('#kapat').onclick = () => $('#ortu').classList.remove('acik');
+window.storyKarti = storyKarti;
 </script>
 </body>
 </html>
