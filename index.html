@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SON KALAN · Adada mısın?</title>
+<meta name="description" content="1.000 kişi bu adaya düşecek, sadece 1'i kalacak. Kullanıcı adını yaz, adada mısın bak.">
+<meta property="og:title" content="SON KALAN 🏝️">
+<meta property="og:description" content="1.000 kişi bu adaya düşecek, sadece 1'i kalacak. Adada mısın?">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#06223a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--sari:#FFD23F;--kirmizi:#E3172B;--turkuaz:#2EC4B6;--mavi:#5EC8FF;--koyu:#06131f}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--koyu);color:#fff;font-family:Montserrat,system-ui,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;background:url(bg.jpg) center/cover no-repeat;transform:scale(1.06);animation:sur 24s ease-in-out infinite alternate}
+@keyframes sur{to{transform:scale(1.14) translateY(-1.5%)}}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,16,28,.55) 0%,rgba(4,16,28,.15) 38%,rgba(4,16,28,.55) 70%,rgba(4,16,28,.92) 100%)}
+.ekran{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));transition:opacity .5s,transform .5s}
+.gizli{opacity:0;pointer-events:none;transform:translateY(18px)}
+/* açılış */
+#acilis{cursor:pointer}
+.amblem{width:min(62vw,300px);filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));animation:gir 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gir{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+.logo{margin-top:18px;font-weight:900;font-size:clamp(46px,14vw,78px);letter-spacing:.02em;line-height:.95;text-align:center;text-shadow:0 6px 0 rgba(0,0,0,.35),0 0 40px rgba(0,0,0,.5);animation:gir 1s .15s cubic-bezier(.2,1.4,.4,1) both}
+.logo span{color:var(--sari)}
+.alt{margin-top:12px;font-weight:800;font-size:clamp(14px,4vw,18px);letter-spacing:.08em;opacity:.9;text-align:center;animation:gir 1s .3s both}
+.dokun{position:absolute;bottom:calc(46px + env(safe-area-inset-bottom));font-weight:800;font-size:15px;letter-spacing:.2em;padding:12px 22px;border:2px solid rgba(255,255,255,.55);border-radius:40px;background:rgba(0,0,0,.25);backdrop-filter:blur(6px);animation:nabiz 1.6s 1.2s ease-in-out infinite both}
+@keyframes nabiz{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+/* panel */
+.kart{width:min(100%,420px);background:rgba(8,22,36,.62);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:26px 22px 22px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ust{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ust svg{width:46px;height:46px;flex:none}
+.ust b{font-weight:900;font-size:24px;letter-spacing:.02em}.ust b span{color:var(--sari)}
+.ust small{display:block;font-weight:600;font-size:12px;opacity:.75;letter-spacing:.04em}
+h2{font-weight:900;font-size:26px;line-height:1.1;margin-bottom:6px}
+p.ac{font-weight:600;font-size:14px;opacity:.8;margin-bottom:16px;line-height:1.4}
+.giris{display:flex;align-items:center;background:#fff;border-radius:16px;padding:0 14px;height:58px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.giris i{font-style:normal;font-weight:900;font-size:22px;color:#8a97a6}
+.giris input{flex:1;border:0;outline:0;background:none;font:800 19px Montserrat,sans-serif;color:#0b1a28;padding-left:6px;min-width:0}
+button.ara{margin-top:12px;width:100%;height:58px;border:0;border-radius:16px;background:var(--sari);color:#111;font:900 18px Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 0 #c49a12;transition:transform .08s,box-shadow .08s}
+button.ara:active{transform:translateY(4px);box-shadow:0 2px 0 #c49a12}
+.dip{margin-top:16px;text-align:center;font-weight:600;font-size:12px;opacity:.7;line-height:1.5}
+.dip a{color:#fff}
+/* sonuç */
+.sonuc{margin-top:18px;border-radius:20px;padding:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:none;animation:gir .5s cubic-bezier(.2,1.3,.4,1) both}
+.sonuc.acik{display:block}
+.kim{font-weight:800;font-size:15px;opacity:.85;word-break:break-all}
+.durum{display:flex;align-items:center;gap:10px;margin:8px 0 4px;font-weight:900;font-size:30px;line-height:1}
+.durum .nok{width:16px;height:16px;border-radius:50%;flex:none}
+.h .nok{background:#3BE37A;box-shadow:0 0 0 6px rgba(59,227,122,.2),0 0 18px #3BE37A}
+.e .nok{background:var(--kirmizi);box-shadow:0 0 0 6px rgba(227,23,43,.2)}
+.y .nok{background:var(--mavi);box-shadow:0 0 0 6px rgba(94,200,255,.2),0 0 18px var(--mavi)}
+.n .nok{background:#9aa7b4}
+.h .durum{color:#3BE37A}.e .durum{color:#ff5262}.y .durum{color:var(--mavi)}.n .durum{font-size:24px}
+.gun{font-weight:800;font-size:17px;margin-bottom:12px}
+.rozetler{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.rozet{font-weight:800;font-size:13px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.1)}
+.rozet.kalkan{background:rgba(94,200,255,.18);color:#bfe8ff}
+.rozet.tac{background:rgba(255,210,63,.2);color:var(--sari)}
+.uyari{font-weight:700;font-size:13.5px;line-height:1.45;padding:12px 14px;border-radius:14px;background:rgba(227,23,43,.16);border:1px solid rgba(227,23,43,.4)}
+.uyari b{color:#ff8a95}
+.bilgi{font-weight:700;font-size:13.5px;line-height:1.45;opacity:.9}
+.hata{margin-top:10px;font-weight:700;font-size:13px;color:#ffb3ba;min-height:18px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff6a3d"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+  <linearGradient id="dz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fb5a8"/><stop offset="1" stop-color="#073b5a"/></linearGradient>
+  <clipPath id="dk"><circle cx="100" cy="100" r="92"/></clipPath>
+  <symbol id="amblem" viewBox="0 0 200 200">
+   <circle cx="100" cy="100" r="98" fill="#fff"/>
+   <g clip-path="url(#dk)">
+    <rect width="200" height="200" fill="url(#gk)"/>
+    <circle cx="100" cy="104" r="40" fill="#ffe08a"/>
+    <rect y="112" width="200" height="90" fill="url(#dz)"/>
+    <path d="M0 122 Q25 116 50 122 T100 122 T150 122 T200 122" stroke="#9ff3ea" stroke-width="3" fill="none" opacity=".7"/>
+    <path d="M0 140 Q25 134 50 140 T100 140 T150 140 T200 140" stroke="#9ff3ea" stroke-width="2.5" fill="none" opacity=".45"/>
+    <ellipse cx="100" cy="128" rx="62" ry="12" fill="#f4d9a0"/>
+    <path d="M96 127 C98 100 102 80 112 58" stroke="#3b2414" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <g fill="#0f3d1f">
+     <path d="M112 58 C96 46 78 46 64 58 C80 52 96 54 112 60Z"/>
+     <path d="M112 58 C104 40 88 32 72 34 C88 40 102 48 112 60Z"/>
+     <path d="M112 58 C120 40 136 34 152 38 C136 42 122 50 112 60Z"/>
+     <path d="M112 58 C128 50 146 52 160 66 C144 60 128 58 112 61Z"/>
+     <path d="M112 58 C114 70 112 84 104 94 C108 82 110 70 111 60Z"/>
+    </g>
+    <circle cx="108" cy="62" r="4" fill="#5a3a1a"/><circle cx="115" cy="63" r="4" fill="#5a3a1a"/>
+    <g fill="#1a1a1a"><circle cx="80" cy="113" r="3.4"/><rect x="77.4" y="116" width="5.2" height="11" rx="2.4"/></g>
+   </g>
+   <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="6"/>
+  </symbol>
+ </defs>
+</svg>
+
+<section id="acilis" class="ekran">
+ <svg class="amblem" viewBox="0 0 200 200"><use href="#amblem"/></svg>
+ <div class="logo">SON <span>KALAN</span></div>
+ <div class="alt">1.000 KİŞİ · 1 ADA · SADECE 1'İ KALIR</div>
+ <div class="dokun">DOKUN ▸</div>
+</section>
+
+<section id="panel" class="ekran gizli">
+ <div class="kart">
+  <div class="ust"><svg viewBox="0 0 200 200"><use href="#amblem"/></svg><div><b>SON <span>KALAN</span></b><small>@vatandas.ol · her gün 17.00</small></div></div>
+  <h2>Adada mısın? 🏝️</h2>
+  <p class="ac">Instagram kullanıcı adını yaz, durumunu gör.</p>
+  <form id="f" autocomplete="off">
+   <label class="giris"><i>@</i><input id="ad" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="kullaniciadi" maxlength="40"></label>
+   <button class="ara" type="submit">ADAMA BAK</button>
+  </form>
+  <div class="hata" id="hata"></div>
+  <div class="sonuc" id="sonuc"></div>
+  <div class="dip">Durumlar her gün videodan önce güncellenir.<br>Listeden çıkmak istersen <a href="https://instagram.com/vatandas.ol">@vatandas.ol</a>'a DM at.</div>
+ </div>
+</section>
+
+<script>
+// Kullanıcı adları açık yazılmaz: yalnızca SHA-256 özetleri. Liste yok, otomatik tamamlama yok.
+const VERI = {"gun":0,"o":{}};
+const FELAKET = {"1": "🌪️ Fırtına", "2": "🍄 Zehirli meyve", "3": "🦈 Köpekbalığı", "4": "🌋 Yanardağ", "5": "🌊 Tsunami", "6": "🦂 Akrep sürüsü", "7": "⚡ Yıldırım", "8": "🕳️ Bataklık", "9": "🔥 Orman yangını"};
+const $ = s => document.querySelector(s);
+const acilis = $('#acilis'), panel = $('#panel');
+let gecti = false;
+function gec() { if (gecti) return; gecti = true; acilis.classList.add('gizli'); panel.classList.remove('gizli'); setTimeout(() => $('#ad').focus({ preventScroll: true }), 450); }
+acilis.addEventListener('click', gec);
+setTimeout(gec, 3200);
+async function ozet(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const gunAd = g => g + '. GÜN';
+function kart(ad, r) {
+  const son = VERI.gun;
+  if (!r) return `<div class="n"><div class="kim">@${ad}</div><div class="durum"><span class="nok"></span>Henüz adada değilsin</div>
+    <p class="bilgi">Son videoya yorum olarak adını yaz, ertesi gün 17.00'de adaya çık. 🛶</p></div>`;
+  if (r.d === 'y') return `<div class="y"><div class="kim">@${ad}</div><div class="durum"><span class="nok"></span>YARIN ADADASIN</div>
+    <div class="gun">🛶 ${gunAd(son + 1)}'de adaya çıkıyorsun</div>
+    <div class="uyari">⚠️ Her gün yeni videoya <b>yorum yazmayı unutma</b>, yazmayan ilk gider.</div></div>`;
+  if (r.d === 'e') { const f = FELAKET[r.eg] || '';
+    return `<div class="e"><div class="kim">@${ad}</div><div class="durum"><span class="nok"></span>ELENDİN</div>
+    <div class="gun">❌ ${gunAd(r.eg)}${f ? ' · ' + f : ''}</div>
+    <p class="bilgi">${r.eg - r.g > 0 ? (r.eg - r.g) + ' gün dayandın. ' : ''}🔥 İşaret ateşi yanarsa helikopter elenenlerden birini geri getirebilir.</p></div>`; }
+  const n = Math.max(0, son - r.g);
+  const roz = [];
+  if (r.k) roz.push('<span class="rozet kalkan">🛡️ Kalkanın var</span>');
+  if (r.t === son) roz.push('<span class="rozet tac">👑 Bugün dokunulmazsın</span>');
+  return `<div class="h"><div class="kim">@${ad}</div><div class="durum"><span class="nok"></span>HAYATTASIN</div>
+    <div class="gun">${n > 0 ? n + ' gündür dayanıyorsun' : 'Adadaki ilk günün'}</div>
+    ${roz.length ? '<div class="rozetler">' + roz.join('') + '</div>' : ''}
+    <div class="uyari">⚠️ Bugünkü videoya <b>yorum yazmazsan</b> yarın ilk sen gidersin.</div></div>`;
+}
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ad = $('#ad').value.trim().replace(/^@+/, '').toLowerCase();
+  const s = $('#sonuc'); $('#hata').textContent = '';
+  if (!/^[a-z0-9._]{1,30}$/.test(ad)) { s.classList.remove('acik'); $('#hata').textContent = 'Kullanıcı adını tam ve doğru yaz (harf, rakam, nokta, alt çizgi).'; return; }
+  const h = await ozet(ad);
+  s.innerHTML = kart(ad, VERI.o[h]); s.classList.remove('acik'); void s.offsetWidth; s.classList.add('acik');
+  $('#ad').blur();
+});
+</script>
+</body>
+</html>
